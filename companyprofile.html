@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="photo/faviconapel.png"> <!-- Favicon -->
+    <title>Apple Indonesia</title>
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'SF Pro Display', sans-serif; /* Menggunakan font khas Apple */
+    background-color: rgb(30, 30, 30);
+    color: rgb(255, 255, 255);
+    overflow-x: hidden  ;
+}
+
+header {
+    background-color: rgba(17, 17, 17, 0.9); /* Warna hitam transparan (RGBa) */
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between; /* item img diletakkan di awal dan item ul diletakkan di akhir*/
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+nav .logo img {
+    filter: invert(100%); /* Agar logo putih */
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 40px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+#home {
+    background-image: url('photo/backgroundapel2.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 110vh; /* Tinggi minimal 1 layar penuh */
+    width: 98.825vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.5em;
+    color: white;
+    padding: 0;
+    position: relative;
+    scroll-margin-top: 70px; /* agar automatis ke paling atas home*/
+}
+
+#home h1 {
+    margin-top: -225px;
+}
+
+#home::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(59, 58, 58, 0.5), rgba(0,0,0,0.7)); /* Overlay gelap */
+}
+
+#isihome{
+    z-index: 1;
+}
+
+.link {
+    text-decoration: none;
+    color: white;
+    width: 200px;
+    padding: 15px;
+    border-radius: 25px;
+    background-color: rgb(98, 98, 243);
+    font-size: 0.75em;
+}
+
+.link:hover{
+    background-color: rgb(130, 130, 240);
+}
+
+/* Bagian Produk */ 
+.isiproduk{
+    color: rgba(255, 255, 255, 0.826);
+    width: 280px;
+    background-color: #00000079;
+    border-radius: 15px;
+    margin: 20px 50px 50px 70px; /*margin atas kanan bawah kiri*/
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.886);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.isiproduk img{
+    margin-bottom: -30px;
+}
+.isiproduk:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.886);
+}
+
+.produk-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+#produk h2{
+    padding-top: 30px;
+    margin: 0px 0px 10px 30px;
+    font-size: 1.8em;
+}
+
+#produk {
+    background: linear-gradient(rgba(59, 58, 58, 0.5), rgba(0,0,0,0.7)); /* Overlay gelap */
+    scroll-margin-top: 55px;
+    
+}
+
+/* Bagian Layanan (Tabel) */
+
+table {
+    width: 100%; /* biar rapi */
+    border-collapse: collapse;  
+}
+th, td {
+    border-bottom: 1px solid rgba(190, 187, 187, 0.596);         /* Garis pada sel */
+    padding: 15px;
+    text-align: left;
+    
+}
+
+#layanan h2{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin-top: 37px;
+    margin-bottom: 50px;
+}
+
+#layanan{
+    padding: 80px 100px 0px 100px;
+    scroll-margin-top: 55px;
+    background-color: rgba(0,0,0,0.7);
+}
+
+tbody tr:hover {
+    background-color: rgba(164, 164, 164, 0.317);
+}
+
+/* Bagian Keunggulan */
+
+#list {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+#list ul {
+    list-style: none; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    
+}
+
+#list li {
+   
+    padding: 17px;
+    border-left: 5px solid #5bb2f9;
+    border-radius: 10px;;
+    margin: 12px;
+    font-size: 1.2em;
+    background-color: rgba(12, 12, 12, 0.664);
+    width: calc(100% + 120px);
+}
+
+#keunggulan h2 {
+    text-align: center;
+    padding-top: 150px;
+    margin-top: 0;
+}
+
+#keunggulan {
+    background: linear-gradient(rgba(0,0,0,0.7), rgb(30, 30, 30));
+    scroll-margin-top: -50px;
+}
+
+/* Bagian Kontak */
+
+.form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 15px 0px 30px -10px;
+}
+
+input, textarea{
+    width: 100%;
+    padding: 10px;
+}
+
+textarea {
+    padding-bottom: 60px;
+}
+
+label {
+    margin-left: -10px;
+}
+
+#kontak h2 {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#kontak {
+    scroll-margin-top: 80px;
+}
+
+button {
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    width: 500px;
+    padding: 15px;
+    border-radius: 40px;
+    background-color: #098efb;
+    color: white;
+    font-size: 1.18em;
+}
+
+button:hover {
+    background-color: #4faefc;
+}
+
+/* Bagian Hak Cipta (Footer)*/
+footer {
+    padding: 20px 0px 30px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(17, 17, 17, 0.9);;
+}
+
+#socialmedia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#socialmedia img {
+    margin-left: 30px;
+}
+
+#socialmedia img:hover {
+    filter: invert(30%);
+}
+
+@media (max-width: 768px) {
+    body {
+        overflow-x:hidden;
+    }
+    nav ul {
+        display: none;
+    }
+
+    .produk-container{
+        align-items: center;
+        justify-content: center;
+    }
+
+    table {
+        font-size: 0.8em;
+    }
+
+    #list li {
+        width:80%;
+    }
+
+    input, textarea{
+    width: 90%;
+    padding: 10px;
+    }
+    button{
+        width: 400px;
+        margin-left: -20px;
+    }
+    form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    label {
+        margin-left: -310px;
+    }
+
+}
+
+
+</style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="photo/logoapel.png" alt="Logo Apple" width=70px> 
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#keunggulan">Keunggulan Kami</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <div id="isihome">
+                <h1>Inovasi Tanpa Batas</h1>
+                <a href="#produk" class="link">Lihat Produk</a>
+            </div>
+        </section>
+
+        <section id="produk">
+            <h2>Produk Kami</h2>
+            <div class="produk-container">
+            <div class="isiproduk">
+                <img src="photo/iphone16pro.png" alt="iphone 16">
+                <h3>iPhone 16 Pro</h3>
+                <p>iPhone paling maksimal.</p>
+            </div>
+            <div class="isiproduk">
+                <img src="photo/iphone16.png" alt="iphone 16">
+                <h3>iPhone 16</h3>
+                <p>iPhone penuh tenaga.</p>
+            </div>
+            <div class="isiproduk">
+                <img src="photo/iphone16e.png" alt="iphone 16">
+                <h3>iPhone 16e</h3>
+                <p>iPhone terbaru dengan harga hebat.</p>
+            </div>
+            </div>
+        </section>
+
+        <section id="layanan">
+            <h2>Paket Layanan & Harga</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Layanan</th>
+                            <th>Deskripsi</th>
+                            <th>Harga</th>
+                        </tr>
+                        <tbody>
+                            <tr>
+                                <td>AppleCare+</td>
+                                <td>Perlindungan tambahan untuk perangkat Anda.</td>
+                                <td>Mulai dari Rp 1.500.000/tahun</td>
+                            </tr>
+                            <tr>
+                                <td>iCloud+</td>
+                                <td>Penyimpanan cloud dan fitur premium.</td>
+                                <td>Mulai dari Rp 15.000/bulan</td>
+                            </tr>
+                            <tr>
+                                <td>Apple Music</td>
+                                <td>Akses jutaan lagu tanpa iklan.</td>
+                                <td>Mulai dari Rp 60.000/bulan</td>
+                            </tr>
+                        </tbody>
+                    </thead>
+                </table>
+        </section>
+
+        <section id="keunggulan">
+            <div>
+                <h2>Keunggulan Kami</h2>
+            <div id="list">
+                <ul>
+                <li>Desain Premium dan Inovatif</li>
+                <li>Ekosistem Terintegrasi yang Mulus</li>
+                <li>Privasi dan Keamanan Data Terdepan</li>
+                <li>Kinerja Cepat dan Andal</li>
+                <li>Dukungan Pelanggan Terbaik</li>
+                </ul>
+            </div>
+            </div>
+        </section>
+
+        <section id="kontak">
+            <div>
+                <h2>Hubungi Kami</h2>
+                <div class="form">
+                <form action="#" method="post">
+                    <label for="nama">Nama:</label>
+                    <input type="text" id="nama" class="form"> 
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" class="form">
+                    <label for="pesan">Pesan:</label>
+                    <textarea id="pesan" class="form"></textarea>
+                    <button type="submit"><b>Kirim Pesan</b></button>
+                </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    <div id="footer">
+        <p>&copy; 2025 Apple Inc. Hak Cipta Dilindungi Undang-Undang.</p>        
+        <div id="socialmedia">
+            <a href="https://www.facebook.com/apple" target="_blank"><img src="photo/facebook_icon.png" alt="Facebook" width=50px></a>
+            <a href="https://www.twitter.com/apple" target="_blank"><img src="photo/twitter_icon.png" alt="Twitter" width=50px></a>
+            <a href="https://www.instagram.com/apple" target="_blank"><img src="photo/instagram_icon.png" alt="Instagram" width=50px></a>
+        </div>
+    </div>
+    </footer>
+</body>
+</html>
